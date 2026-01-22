@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGISTRO EMPLEADO // CYBER INTERFACE</title>
+    <style>
+        :root {
+            --bg-color: #050510;
+            --primary: #00f3ff;
+            --secondary: #bc13fe;
+            --text-color: #e0e0ff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(188, 19, 254, 0.3);
+            --font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-stack);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        /* Particles Canvas */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Container & Layout */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header with Glitch Effect */
+        header {
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--primary);
+            text-shadow: var(--glow);
+            position: relative;
+            display: inline-block;
+            animation: glitch-skew 3s infinite linear alternate-reverse;
+        }
+
+        h1::before,
+        h1::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+        }
+
+        h1::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        h1::after {
+            left: -2px;
+            text-shadow: -1px 0 #00fff9;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        /* Main Content Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Mobile default */
+            gap: 2rem;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.1s ease-out;
+            perspective: 1000px;
+        }
+
+        @media (min-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr 1fr;
+                /* Desktop: Layout requested is 2 cols for images?? 
+                Wait, user said: "En desktop: dos columnas para las imágenes, y el formulario abajo." 
+                Actually, usually specific layouts like that mean visuals side-by-side or top. 
+                Let's interpret: Top section with 2 visuals, Bottom section with Form. 
+                Or: 2 cols total, maybe visuals on left/right? 
+                Re-reading: "dos columnas para las imágenes, y el formulario abajo." 
+                This sounds like: 
+                [ IMG 1 ] [ IMG 2 ]
+                [    FORM         ]
+                Let's implement that structure.
+                */
+                grid-template-rows: auto auto;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .visuals-area {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .form-area {
+                grid-column: 1 / -1;
+            }
+        }
+
+        /* Visuals (Mock for "images") */
+        .visual-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--primary);
+            height: 200px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .visual-box::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 4s infinite linear;
+        }
+
+        .visual-text {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: bold;
+            text-transform: uppercase;
+            z-index: 1;
+            letter-spacing: 2px;
+        }
+
+        /* Form Styling */
+        form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .full-width {
+                grid-column: 1 / -1;
+            }
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: var(--primary);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+            background: rgba(0, 243, 255, 0.05);
+        }
+
+        label {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            background-color: transparent;
+            padding: 0 4px;
+            font-size: 0.9rem;
+        }
+
+        input:focus~label,
+        input:not(:placeholder-shown)~label {
+            top: -10px;
+            font-size: 0.8rem;
+            color: var(--primary);
+            background-color: var(--bg-color);
+            border-radius: 4px;
+        }
+
+        /* Button */
+        button {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 16px;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.6);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* Status Message */
+        .status {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            width: 100%;
+        }
+
+        .status.success {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid #0f0;
+            color: #0f0;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+            display: block;
+        }
+
+        .status.error {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #f00;
+            color: #f00;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes glitch-anim {
+            0% {
+                clip: rect(20px, 9999px, 15px, 0);
+            }
+
+            20% {
+                clip: rect(60px, 9999px, 70px, 0);
+            }
+
+            40% {
+                clip: rect(20px, 9999px, 85px, 0);
+            }
+
+            60% {
+                clip: rect(80px, 9999px, 30px, 0);
+            }
+
+            80% {
+                clip: rect(10px, 9999px, 100px, 0);
+            }
+
+            100% {
+                clip: rect(40px, 9999px, 60px, 0);
+            }
+        }
+
+        @keyframes glitch-anim2 {
+            0% {
+                clip: rect(90px, 9999px, 100px, 0);
+            }
+
+            20% {
+                clip: rect(10px, 9999px, 5px, 0);
+            }
+
+            40% {
+                clip: rect(50px, 9999px, 60px, 0);
+            }
+
+            60% {
+                clip: rect(20px, 9999px, 90px, 0);
+            }
+
+            80% {
+                clip: rect(70px, 9999px, 20px, 0);
+            }
+
+            100% {
+                clip: rect(30px, 9999px, 10px, 0);
+            }
+        }
+
+        @keyframes glitch-skew {
+            0% {
+                transform: skew(0deg);
+            }
+
+            90% {
+                transform: skew(0deg);
+            }
+
+            91% {
+                transform: skew(10deg);
+            }
+
+            95% {
+                transform: skew(-10deg);
+            }
+
+            100% {
+                transform: skew(0deg);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles"></canvas>
+    <div class="container">
+        <header>
+            <h1 data-text="REGISTRO EMPLEADO">REGISTRO EMPLEADO</h1>
+        </header>
+
+        <div class="main-content" id="tilt-card">
+            <div class="visuals-area">
+                <div class="visual-box">
+                    <div class="visual-text">SYSTEM SECURE</div>
+                </div>
+                <div class="visual-box">
+                    <div class="visual-text">DATA UPLINK</div>
+                </div>
+            </div>
+
+            <div class="form-area">
+                <form id="employeeForm">
+                    <div class="input-group">
+                        <input type="text" id="nombre" name="nombre" placeholder=" " required>
+                        <label for="nombre">Nombre</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="apellidos" name="apellidos" placeholder=" " required>
+                        <label for="apellidos">Apellidos</label>
+                    </div>
+                    <div class="input-group full-width">
+                        <input type="email" id="correo" name="correo" placeholder=" " required>
+                        <label for="correo">Correo Electrónico</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="empleado_no" name="empleado_no" placeholder=" " required>
+                        <label for="empleado_no">No. de Empleado</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="cargo" name="cargo" placeholder=" " required>
+                        <label for="cargo">Cargo</label>
+                    </div>
+                    <div class="input-group full-width">
+                        <input type="date" id="fecha_contrato" name="fecha_contrato" placeholder=" " required
+                            style="color-scheme: dark;">
+                        <label for="fecha_contrato"
+                            style="top: -10px; font-size: 0.8rem; color: var(--primary); background-color: var(--bg-color); border-radius: 4px;">Fecha
+                            Contrato</label>
+                    </div>
+
+                    <button type="submit" class="full-width">REGISTRARSE</button>
+
+                    <div id="statusMessage" class="status full-width"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Particle System ---
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 1;
+                this.vy = (Math.random() - 0.5) * 1;
+                this.size = Math.random() * 2 + 1;
+                this.color = Math.random() > 0.5 ? '#00f3ff' : '#bc13fe';
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.globalAlpha = 0.6;
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            // Draw connections
+            particles.forEach((p, i) => {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = p.x - particles[j].x;
+                    const dy = p.y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 - dist / 1500})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => { resize(); initParticles(); });
+        resize();
+        initParticles();
+        animateParticles();
+
+        // --- Tilt Effect ---
+        const card = document.getElementById('tilt-card');
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 1024) return; // Disable on mobile/tablet
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 40;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 40;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // Reset tilt on leave
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+        // --- Form Handling ---
+        const form = document.getElementById('employeeForm');
+        const statusMsg = document.getElementById('statusMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            statusMsg.style.display = 'none';
+            statusMsg.className = 'status';
+            statusMsg.textContent = "Procesando...";
+            statusMsg.style.display = 'block';
+
+            const email = document.getElementById('correo').value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailRegex.test(email)) {
+                statusMsg.textContent = "⚠ Error: Formato de correo inválido.";
+                statusMsg.className = 'status error';
+                return;
+            }
+
+            // Gather form data
+            const formData = {
+                nombre: document.getElementById('nombre').value,
+                apellidos: document.getElementById('apellidos').value,
+                correo: document.getElementById('correo').value,
+                empleado_no: document.getElementById('empleado_no').value,
+                cargo: document.getElementById('cargo').value,
+                fecha_contrato: document.getElementById('fecha_contrato').value
+            };
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    statusMsg.innerHTML = `Perfecto. Recibirás el anuncio en: <span style="color:var(--primary)">${email}</span>`;
+                    statusMsg.className = 'status success';
+                    form.reset();
+                } else {
+                    statusMsg.textContent = `⚠ Error: ${result.message}`;
+                    statusMsg.className = 'status error';
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                statusMsg.textContent = "⚠ Error de conexión con el servidor.";
+                statusMsg.className = 'status error';
+            }
+        });
+    </script>
+</body>
+
+</html>
