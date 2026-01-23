@@ -15,8 +15,9 @@ app.use(express.static(path.join(__dirname))); // Serve static files (HTML, CSS,
 
 // CRITICAL: Validation
 if (!process.env.DB_HOST) {
-    console.error('FATAL ERROR: DB_HOST is not defined in environment variables.');
-    console.error('Please ensure .env file exists in:', path.resolve(__dirname, '.env'));
+    console.error('❌ FATAL ERROR: DB_HOST is not defined.');
+    console.error('💡 If you are running locally: Ensure .env file exists in:', path.resolve(__dirname, '.env'));
+    console.error('💡 If you are running in Coolify/Docker: You MUST add the environment variables in the project settings (DB_HOST, DB_USER, etc).');
     process.exit(1);
 }
 
