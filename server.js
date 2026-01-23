@@ -2,7 +2,8 @@ const express = require('express');
 const { Pool } = require('pg');
 const cors = require('cors');
 const path = require('path');
-require('dotenv').config();
+// Load .env from specific path to avoid CWD issues
+require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -12,10 +13,17 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname))); // Serve static files (HTML, CSS, JS)
 
+// CRITICAL: Validation
+if (!process.env.DB_HOST) {
+    console.error('FATAL ERROR: DB_HOST is not defined in environment variables.');
+    console.error('Please ensure .env file exists in:', path.resolve(__dirname, '.env'));
+    process.exit(1);
+}
+
 // Database Configuration
 // If DB_HOST is a full connection string (starts with postgres://), pass it directly
 // Otherwise, construct connection config.
-const isConnectionString = process.env.DB_HOST && process.env.DB_HOST.startsWith('postgres://');
+const isConnectionString = process.env.DB_HOST.startsWith('postgres://');
 
 const poolConfig = isConnectionString ? {
     connectionString: process.env.DB_HOST,
