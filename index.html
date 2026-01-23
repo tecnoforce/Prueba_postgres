@@ -407,28 +407,40 @@
             <div class="form-area">
                 <form id="employeeForm">
                     <div class="input-group">
-                        <input type="text" id="nombre" name="nombre" placeholder=" " required>
+                        <input type="text" id="nombre" name="nombre" placeholder=" " required
+                            oninvalid="this.setCustomValidity('Por favor, ingresa tu nombre.')"
+                            oninput="this.setCustomValidity('')">
                         <label for="nombre">Nombre</label>
                     </div>
                     <div class="input-group">
-                        <input type="text" id="apellidos" name="apellidos" placeholder=" " required>
+                        <input type="text" id="apellidos" name="apellidos" placeholder=" " required
+                            oninvalid="this.setCustomValidity('Por favor, ingresa tus apellidos.')"
+                            oninput="this.setCustomValidity('')">
                         <label for="apellidos">Apellidos</label>
                     </div>
                     <div class="input-group full-width">
-                        <input type="email" id="correo" name="correo" placeholder=" " required>
+                        <input type="email" id="correo" name="correo" placeholder=" " required
+                            oninvalid="this.setCustomValidity('Por favor, ingresa un correo electrónico válido.')"
+                            oninput="this.setCustomValidity('')">
                         <label for="correo">Correo Electrónico</label>
                     </div>
                     <div class="input-group">
-                        <input type="text" id="empleado_no" name="empleado_no" placeholder=" " required>
+                        <input type="text" id="empleado_no" name="empleado_no" placeholder=" " required
+                            oninvalid="this.setCustomValidity('Por favor, ingresa tu número de empleado.')"
+                            oninput="this.setCustomValidity('')">
                         <label for="empleado_no">No. de Empleado</label>
                     </div>
                     <div class="input-group">
-                        <input type="text" id="cargo" name="cargo" placeholder=" " required>
+                        <input type="text" id="cargo" name="cargo" placeholder=" " required
+                            oninvalid="this.setCustomValidity('Por favor, ingresa tu cargo.')"
+                            oninput="this.setCustomValidity('')">
                         <label for="cargo">Cargo</label>
                     </div>
                     <div class="input-group full-width">
                         <input type="date" id="fecha_contrato" name="fecha_contrato" placeholder=" " required
-                            style="color-scheme: dark;">
+                            style="color-scheme: dark;"
+                            oninvalid="this.setCustomValidity('Por favor, selecciona la fecha de contrato.')"
+                            oninput="this.setCustomValidity('')">
                         <label for="fecha_contrato"
                             style="top: -10px; font-size: 0.8rem; color: var(--primary); background-color: var(--bg-color); border-radius: 4px;">Fecha
                             Contrato</label>
