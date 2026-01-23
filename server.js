@@ -77,13 +77,14 @@ app.post('/api/register', async (req, res) => {
     } catch (err) {
         console.error('Error executing insert', err);
 
-        let errorMessage = 'Error interno del servidor.';
         if (err.code === '23505') { // Unique constraint violation
+            let errorMessage = 'El registro ya existe.';
             if (err.constraint.includes('correo')) errorMessage = 'El correo electrónico ya está registrado.';
             if (err.constraint.includes('numero_empleado')) errorMessage = 'El número de empleado ya está registrado.';
+            return res.status(409).json({ success: false, message: errorMessage });
         }
 
-        res.status(500).json({ success: false, message: errorMessage });
+        res.status(500).json({ success: false, message: `Error interno: ${err.message}` });
     }
 });
 
